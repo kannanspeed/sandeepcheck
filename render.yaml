@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: sanddep1
+    env: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        value: https://mbxeafzneqmizvwzkasr.supabase.co
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ieGVhZnpuZXFtaXp2d3prYXNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg2OTM3MzAsImV4cCI6MjA3NDI2OTczMH0.ml6ydhqCCNnPUtpPxTa-hMoYqV_2c_7yucMkkkjC288
