@@ -87,7 +87,7 @@ export function TransactionItem({ transaction }: TransactionItemProps) {
                     <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                     <AlertDialogDescription>
                       This action cannot be undone. This will permanently delete the transaction
-                      "{transaction.description}".
+                      &quot;{transaction.description}&quot;.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>

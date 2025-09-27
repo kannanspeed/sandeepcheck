@@ -5,7 +5,7 @@ import { FinancialTrend } from "@/components/financial-trend"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { createClient } from "@/lib/supabase/server"
-import { formatCurrency } from "@/lib/utils"
+// import { formatCurrency } from "@/lib/utils" // Unused import removed
 
 async function getTransactionSummary() {
   try {

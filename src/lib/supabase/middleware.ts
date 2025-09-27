@@ -32,7 +32,7 @@ export async function updateSession(request: NextRequest) {
         },
       }
     )
-  } catch (error) {
+  } catch {
     // If Supabase client creation fails, redirect to login
     const url = request.nextUrl.clone()
     url.pathname = '/login'
@@ -49,7 +49,7 @@ export async function updateSession(request: NextRequest) {
       data: { user: authUser },
     } = await supabase.auth.getUser()
     user = authUser
-  } catch (error) {
+  } catch {
     // If auth check fails, redirect to login
     const url = request.nextUrl.clone()
     url.pathname = '/login'

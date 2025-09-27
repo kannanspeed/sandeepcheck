@@ -2,20 +2,20 @@ import { z } from 'zod'
 
 export const transactionSchema = z.object({
   amount: z
-    .number({ required_error: 'Amount is required' })
+    .number({ message: 'Amount is required' })
     .positive('Amount must be positive'),
   description: z
-    .string({ required_error: 'Description is required' })
+    .string({ message: 'Description is required' })
     .min(1, 'Description is required')
     .max(255, 'Description must be less than 255 characters'),
   category: z
-    .string({ required_error: 'Category is required' })
+    .string({ message: 'Category is required' })
     .min(1, 'Category is required'),
   type: z.enum(['income', 'expense'], {
-    required_error: 'Type is required',
+    message: 'Type is required',
   }),
   date: z
-    .string({ required_error: 'Date is required' })
+    .string({ message: 'Date is required' })
     .min(1, 'Date is required'),
 })
 

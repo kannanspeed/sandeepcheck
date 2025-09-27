@@ -15,7 +15,7 @@ export async function middleware(request: NextRequest) {
   // Handle authentication for all other routes
   try {
     return await updateSession(request)
-  } catch (error) {
+  } catch {
     // If there's an error, redirect to login
     return NextResponse.redirect(new URL('/login', request.url))
   }

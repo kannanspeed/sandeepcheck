@@ -1,11 +1,12 @@
 "use client"
 
 import Link from "next/link"
+import { Suspense } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { useSearchParams } from "next/navigation"
 
-export default function AuthCodeError() {
+function AuthCodeErrorContent() {
   const searchParams = useSearchParams()
   const error = searchParams.get('error')
   const description = searchParams.get('description')
@@ -56,7 +57,7 @@ export default function AuthCodeError() {
           </p>
           <ul className="text-sm text-muted-foreground space-y-1 ml-4">
             <li>• Check if the link has expired (links expire after 1 hour)</li>
-            <li>• Make sure you're using the latest email confirmation link</li>
+            <li>• Make sure you&apos;re using the latest email confirmation link</li>
             <li>• Try signing up again with a fresh email</li>
             <li>• Check your spam folder for the confirmation email</li>
           </ul>
@@ -75,6 +76,25 @@ export default function AuthCodeError() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+export default function AuthCodeError() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <Card className="w-full max-w-md">
+          <CardHeader>
+            <CardTitle>Loading...</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-muted-foreground">Loading error information...</p>
+          </CardContent>
+        </Card>
+      </div>
+    }>
+      <AuthCodeErrorContent />
+    </Suspense>
   )
 }
 

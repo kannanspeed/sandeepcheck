@@ -10,7 +10,7 @@ interface FinancialTrendProps {
 
 export function FinancialTrend({ trend, period }: FinancialTrendProps) {
   const isPositive = trend.trend_percentage > 0
-  const isNeutral = trend.trend_percentage === 0
+  // const isNeutral = trend.trend_percentage === 0 // Unused variable removed
   const isNegative = trend.trend_percentage < 0
 
   const getTrendIcon = () => {

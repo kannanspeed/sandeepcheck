@@ -70,7 +70,17 @@ export default function EditTransactionPage({ params }: EditTransactionPageProps
         </div>
         
         <TransactionForm 
-          onSubmit={(data) => updateTransaction(resolvedParams.id, data)}
+          onSubmit={async (data) => {
+            const result = await updateTransaction(resolvedParams.id, data)
+            if (result && 'errors' in result) {
+              // Handle validation errors - they should be caught by the form validation
+              console.error('Validation errors:', result.errors)
+            } else if (result && 'message' in result) {
+              // Handle server errors
+              console.error('Server error:', result.message)
+            }
+            // If no result, the function redirected successfully
+          }}
           submitText="Update Transaction"
           defaultValues={{
             amount: transaction.amount,
